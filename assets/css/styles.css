@@ -470,28 +470,18 @@ dd {
   stroke-width: 1.8;
 }
 
-.scholarship-highlight {
+.news-row.news-highlight {
   border-color: color-mix(in srgb, var(--gold) 26%, var(--line));
   background: var(--gold-soft);
 }
 
-.scholarship-highlight time,
-.scholarship-highlight .news-mark {
+.news-highlight time,
+.news-highlight .news-mark {
   color: var(--gold);
 }
 
-.scholarship-highlight .news-highlight-icon {
+.news-highlight .news-highlight-icon {
   background: var(--gold);
-  color: #ffffff;
-}
-
-.paper-highlight {
-  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
-  background: var(--accent-soft);
-}
-
-.paper-highlight .news-highlight-icon {
-  background: var(--accent);
   color: #ffffff;
 }
 

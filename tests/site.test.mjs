@@ -256,18 +256,18 @@ test('links public work and reserves responsive publication artwork', async () =
   assert.ok((html.match(/class="inline-icon"/g) ?? []).length >= 3);
 });
 
-test('makes the scholarship and ASE acceptance visually prominent in news', async () => {
+test('highlights only the November Person of the Year update in gold', async () => {
   const html = await readProjectFile('index.html');
   const css = await readProjectFile('assets/css/styles.css');
   const news = html.match(/<section class="content-section" id="news"[\s\S]*?<\/section>/)?.[0];
 
   assert.ok(news, 'the news section must remain visible');
-  assert.match(news, /news-row news-highlight scholarship-highlight[\s\S]*?National Scholarship/);
-  assert.match(news, /news-row news-highlight paper-highlight[\s\S]*?ASE 2026/);
-  assert.equal((news.match(/class="news-highlight-icon"/g) ?? []).length, 2);
+  const rows = [...news.matchAll(/<li class="([^"]+)">([\s\S]*?)<\/li>/g)];
+  assert.equal(rows[0][1], 'news-row news-highlight');
+  assert.match(rows[0][2], /<time datetime="2026-11">2026\.11<\/time>[\s\S]*Chongqing University Person of the Year/);
+  assert.ok(rows.slice(1).every((row) => row[1] === 'news-row'));
   assert.match(css, /\.news-highlight\s*{[^}]*grid-template-columns:\s*86px\s+38px\s+minmax\(0,\s*1fr\)/s);
-  assert.match(css, /\.scholarship-highlight\s*{[^}]*background:/s);
-  assert.match(css, /\.paper-highlight\s*{[^}]*background:/s);
+  assert.match(css, /\.news-row\.news-highlight\s*{[^}]*background:\s*var\(--gold-soft\)/s);
 });
 
 test('resolves and toggles color themes deterministically', async () => {
