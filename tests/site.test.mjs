@@ -266,7 +266,7 @@ test('highlights only the November Person of the Year update in gold', async () 
   assert.equal(rows[0][1], 'news-row news-highlight');
   assert.match(rows[0][2], /<time datetime="2026-11">2026\.11<\/time>[\s\S]*Chongqing University Person of the Year/);
   assert.ok(rows.slice(1).every((row) => row[1] === 'news-row'));
-  assert.match(css, /\.news-highlight\s*{[^}]*grid-template-columns:\s*86px\s+38px\s+minmax\(0,\s*1fr\)/s);
+  assert.ok(rows.every((row) => /<\/time>\s*<span class="news-mark">[^<]+<\/span>\s*<p>/.test(row[2])));
   assert.match(css, /\.news-row\.news-highlight\s*{[^}]*background:\s*var\(--gold-soft\)/s);
 });
 
