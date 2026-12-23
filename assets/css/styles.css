@@ -7,6 +7,7 @@
   --accent: #1e4f91;
   --accent-deep: #153b70;
   --accent-soft: #e5eefb;
+  --venue: #b42336;
   --moss: #c2572b;
   --gold: #9b6405;
   --gold-soft: #fff4d6;
@@ -33,6 +34,7 @@
   --accent: #8bbcff;
   --accent-deep: #c0d8ff;
   --accent-soft: #203a63;
+  --venue: #ff9ca7;
   --moss: #ffb084;
   --gold: #f4c25b;
   --gold-soft: #342a1b;
@@ -505,32 +507,13 @@ dd {
   color: var(--ink);
 }
 
-.featured-publication .publication-venue {
-  color: var(--accent);
-}
-
 .featured-publication .publication-copy > p {
   color: var(--ink-soft);
 }
 
 .publication-venue {
-  color: var(--accent);
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.publication-venue span,
-.publication-venue strong {
-  display: block;
-}
-
-.publication-venue strong {
-  margin-top: 2px;
-  font-family: var(--display);
-  font-size: 25px;
-  line-height: 1.1;
+  color: var(--venue);
+  font-weight: 800;
 }
 
 .publication-copy {
@@ -597,10 +580,15 @@ dd {
   vertical-align: 0.04em;
 }
 
-.publication-copy > p:not(.publication-meta) {
+.publication-authors {
   margin-bottom: 0;
   color: var(--ink-soft);
   font-size: 16px;
+  text-wrap: balance;
+}
+
+.publication-authors > * {
+  white-space: nowrap;
 }
 
 .publication-note {
@@ -898,17 +886,6 @@ dd {
 
   .publication-visual {
     width: min(100%, 360px);
-  }
-
-  .publication-venue span,
-  .publication-venue strong {
-    display: inline;
-  }
-
-  .publication-venue strong {
-    margin-left: 7px;
-    font-family: var(--sans);
-    font-size: 11px;
   }
 
   .publication-meta {

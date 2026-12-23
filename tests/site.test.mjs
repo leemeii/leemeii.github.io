@@ -63,14 +63,24 @@ test('presents current research outcomes accurately', async () => {
     assert.ok(html.includes(publicFact), `missing supplied fact: ${publicFact}`);
   }
 
-  assert.match(html, /ASE 2026\s*·\s*First Author[\s\S]*?Accepted/);
-  assert.match(html, /Findings of EMNLP 2026\s*·\s*Fourth Author[\s\S]*?Accepted/);
+  assert.match(html, /<strong class="publication-venue">ASE 2026<\/strong> · First Author[\s\S]*?Accepted/);
+  assert.match(html, /<strong class="publication-venue">Findings of EMNLP 2026<\/strong> · Fourth Author[\s\S]*?Accepted/);
   assert.match(html, /<time datetime="2026-10">2026\.10<\/time>[\s\S]*?National Scholarship/);
   assert.doesNotMatch(html, /Submitted\s*·\s*(ASE 2026|EMNLP 2026|SIGMOD 2027)/i);
 
   assert.ok(html.includes('href="https://conf.researchr.org/details/ase-2026/ase-2026-research-track/248/Testing-Static-Analyzers-via-Semantic-Preserving-Mutators-Learned-from-Real-World-Ref"'));
   assert.match(html, /href="https:\/\/aclanthology\.org\/2026\.findings-emnlp\.797\/"[^>]*>CoEffi:/);
-  assert.match(html, /Jiahui Lin, Jingrui Zhang, Zixuan Zhang, <strong>Meilin Li<\/strong>, Man Fu, Siyao Yu, Weifeng Sun, Meng Yan/);
+});
+
+test('lists only the authors in paper order and highlights Meilin Li', async () => {
+  const html = await readProjectFile('index.html');
+  const authors = [...html.matchAll(/<p class="publication-authors">(.+?)<\/p>/g)]
+    .map(([, names]) => names.replace(/<\/?span>/g, ''));
+  assert.deepEqual(authors, [
+    '<strong>Meilin Li</strong>, Kaixuan Li, Zifan Xie, Shiyu Qiu, Ming Wen, Maolin Sun, Hongyu Zhang',
+    'Jiahui Lin, Jingrui Zhang, Zixuan Zhang, <strong>Meilin Li</strong>, Man Fu, Siyao Yu, Weifeng Sun, Meng Yan',
+    '<strong>Meilin Li</strong>, Zifan Xie, Shiyu Qiu, Maolin Sun, Ming Wen, Hongyu Zhang',
+  ]);
 });
 
 test('lists the accepted SIGMOD paper without a manuscript link or placeholder', async () => {
@@ -79,7 +89,7 @@ test('lists the accepted SIGMOD paper without a manuscript link or placeholder',
   const sigmodEntry = publicationEntries.find((entry) => entry.includes('SIGMOD 2027'));
 
   assert.ok(sigmodEntry, 'the SIGMOD 2027 paper must be visible');
-  assert.match(sigmodEntry, /SIGMOD 2027 · First Author<\/span><span class="status accepted">Accepted<\/span>/);
+  assert.match(sigmodEntry, /<strong class="publication-venue">SIGMOD 2027<\/strong> · First Author<\/span><span class="status accepted">Accepted<\/span>/);
   assert.match(sigmodEntry, /<h3>Detecting Logic Bugs in Vector DBMSs via Formally Verified Ranking-Aware Vector Transformation<\/h3>/);
   assert.doesNotMatch(sigmodEntry, /<a\b|<img\b|Under Review|Title withheld/i);
 });
@@ -189,7 +199,8 @@ test('ships an accessible responsive stylesheet for every declared visual mode',
   assert.ok(contrast(fieldAccent, field) >= 4.5);
   assert.ok(contrast(fieldMuted, field) >= 4.5);
   assert.match(css, /\.featured-publication\s*{[^}]*background:\s*var\(--paper-raised\)/s);
-  assert.match(css, /\.featured-publication \.publication-venue\s*{[^}]*color:\s*var\(--accent\)/s);
+  assert.match(css, /\.publication-venue\s*{[^}]*color:\s*var\(--venue\)/s);
+  assert.ok(contrast(cssColor('venue'), cssColor('paper')) >= 4.5);
   assert.match(css, /\.featured-publication \.publication-copy > p\s*{[^}]*color:\s*var\(--ink-soft\)/s);
 });
 
