@@ -77,20 +77,22 @@ test('lists only the authors in paper order and highlights Meilin Li', async () 
   const authors = [...html.matchAll(/<p class="publication-authors">(.+?)<\/p>/g)]
     .map(([, names]) => names.replace(/<\/?span>/g, ''));
   assert.deepEqual(authors, [
+    '<strong>Meilin Li</strong>, Zifan Xie, Shiyu Qiu, Maolin Sun, Ming Wen, Hongyu Zhang',
     '<strong>Meilin Li</strong>, Kaixuan Li, Zifan Xie, Shiyu Qiu, Ming Wen, Maolin Sun, Hongyu Zhang',
     'Jiahui Lin, Jingrui Zhang, Zixuan Zhang, <strong>Meilin Li</strong>, Man Fu, Siyao Yu, Weifeng Sun, Meng Yan',
-    '<strong>Meilin Li</strong>, Zifan Xie, Shiyu Qiu, Maolin Sun, Ming Wen, Hongyu Zhang',
   ]);
 });
 
-test('lists the accepted SIGMOD paper without a manuscript link or placeholder', async () => {
+test('lists SIGMOD first with an empty image frame, followed by ASE and EMNLP', async () => {
   const html = await readProjectFile('index.html');
   const publicationEntries = html.match(/<article class="publication-row(?: featured-publication)?">[\s\S]*?<\/article>/g) ?? [];
-  const sigmodEntry = publicationEntries.find((entry) => entry.includes('SIGMOD 2027'));
+  const venues = publicationEntries.map((entry) => entry.match(/<strong class="publication-venue">([^<]+)<\/strong>/)?.[1]);
+  assert.deepEqual(venues, ['SIGMOD 2027', 'ASE 2026', 'Findings of EMNLP 2026']);
+  const [sigmodEntry] = publicationEntries;
 
-  assert.ok(sigmodEntry, 'the SIGMOD 2027 paper must be visible');
+  assert.match(sigmodEntry, /<div class="publication-visual" aria-hidden="true"><\/div>/);
   assert.match(sigmodEntry, /<strong class="publication-venue">SIGMOD 2027<\/strong> · First Author<\/span><span class="status accepted">Accepted<\/span>/);
-  assert.match(sigmodEntry, /<h3>Detecting Logic Bugs in Vector DBMSs via Formally Verified Ranking-Aware Vector Transformation<\/h3>/);
+  assert.match(sigmodEntry, /<h3>Detecting Logic Bugs in Vector DBMSs via Ranking-Preserving Vector Transformations<\/h3>/);
   assert.doesNotMatch(sigmodEntry, /<a\b|<img\b|Under Review|Title withheld/i);
 });
 
