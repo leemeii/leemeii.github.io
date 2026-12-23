@@ -267,16 +267,18 @@ test('shows responsive paper figures and links the CoEffi overview to the offici
   assert.ok((html.match(/class="inline-icon"/g) ?? []).length >= 3);
 });
 
-test('highlights only the November Person of the Year update in gold', async () => {
+test('leads with the December SIGMOD acceptance and highlights only the November honor', async () => {
   const html = await readProjectFile('index.html');
   const css = await readProjectFile('assets/css/styles.css');
   const news = html.match(/<section class="content-section" id="news"[\s\S]*?<\/section>/)?.[0];
 
   assert.ok(news, 'the news section must remain visible');
   const rows = [...news.matchAll(/<li class="([^"]+)">([\s\S]*?)<\/li>/g)];
-  assert.equal(rows[0][1], 'news-row news-highlight');
-  assert.match(rows[0][2], /<time datetime="2026-11">2026\.11<\/time>[\s\S]*Chongqing University Person of the Year/);
-  assert.ok(rows.slice(1).every((row) => row[1] === 'news-row'));
+  assert.match(rows[0][2], /<time datetime="2026-12">2026\.12<\/time>[\s\S]*first-author paper[\s\S]*accepted to <strong>SIGMOD 2027<\/strong>/);
+  assert.doesNotMatch(news, /Oxford|Cambridge|>Visit</);
+  assert.equal(rows[1][1], 'news-row news-highlight');
+  assert.match(rows[1][2], /<time datetime="2026-11">2026\.11<\/time>[\s\S]*Chongqing University Person of the Year/);
+  assert.ok(rows.every((row, i) => i === 1 || row[1] === 'news-row'));
   assert.ok(rows.every((row) => /<\/time>\s*<span class="news-mark">[^<]+<\/span>\s*<p>/.test(row[2])));
   assert.match(css, /\.news-row\.news-highlight\s*{[^}]*background:\s*var\(--gold-soft\)/s);
 });
