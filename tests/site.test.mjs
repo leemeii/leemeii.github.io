@@ -63,7 +63,9 @@ test('presents current research outcomes accurately', async () => {
     assert.ok(html.includes(publicFact), `missing supplied fact: ${publicFact}`);
   }
 
-  assert.match(html, /<strong class="publication-venue">ASE 2026<\/strong> · First Author[\s\S]*?Accepted/);
+  assert.match(html, /<strong class="publication-venue">ASE 2026<\/strong> · Co-first Author[\s\S]*?Accepted/);
+  assert.match(html, /<strong>ASE 2026<\/strong>\. Kaixuan Li and I are co-first authors\./);
+  assert.match(html, /<p class="publication-note"><sup>\*<\/sup> Equal contribution<\/p>/);
   assert.match(html, /<strong class="publication-venue">Findings of EMNLP 2026<\/strong> · Fourth Author[\s\S]*?Accepted/);
   assert.match(html, /<time datetime="2026-10">2026\.10<\/time>[\s\S]*?National Scholarship/);
   assert.doesNotMatch(html, /Submitted\s*·\s*(ASE 2026|EMNLP 2026|SIGMOD 2027)/i);
@@ -78,7 +80,7 @@ test('lists only the authors in paper order and highlights Meilin Li', async () 
     .map(([, names]) => names.replace(/<\/?span>/g, ''));
   assert.deepEqual(authors, [
     '<strong>Meilin Li</strong>, Zifan Xie, Shiyu Qiu, Maolin Sun, Ming Wen, Hongyu Zhang',
-    '<strong>Meilin Li</strong>, Kaixuan Li, Zifan Xie, Shiyu Qiu, Ming Wen, Maolin Sun, Hongyu Zhang',
+    '<strong>Meilin Li<sup>*</sup></strong>, Kaixuan Li<sup>*</sup>, Zifan Xie, Shiyu Qiu, Ming Wen, Maolin Sun, Hongyu Zhang',
     'Jiahui Lin, Jingrui Zhang, Zixuan Zhang, <strong>Meilin Li</strong>, Man Fu, Siyao Yu, Weifeng Sun, Meng Yan',
   ]);
 });
