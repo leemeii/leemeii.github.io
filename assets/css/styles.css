@@ -537,6 +537,10 @@ dd {
   min-width: 0;
 }
 
+.publication-copy:only-child {
+  grid-column: 1 / -1;
+}
+
 .publication-meta {
   display: flex;
   flex-wrap: wrap;
@@ -544,9 +548,10 @@ dd {
   justify-content: space-between;
   margin-bottom: 6px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
+  text-wrap: balance;
 }
 
 .status,
@@ -558,6 +563,7 @@ dd {
   max-width: 1050px;
   margin-bottom: 6px;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   font-family: var(--display);
   font-size: 21px;
   line-height: 1.4;
@@ -591,7 +597,7 @@ dd {
   vertical-align: 0.04em;
 }
 
-.publication-copy > p {
+.publication-copy > p:not(.publication-meta) {
   margin-bottom: 0;
   color: var(--ink-soft);
   font-size: 16px;

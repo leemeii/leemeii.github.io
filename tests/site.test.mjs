@@ -24,7 +24,7 @@ test('publishes an English-first bilingual academic structure', async () => {
   assert.match(html, /Software Engineering/);
   assert.match(html, /rank(?:ed)? first in my major/i);
   assert.ok(about, 'the About Me section must remain visible');
-  assert.match(about, /under the supervision of Professor Zifan Xie/);
+  assert.match(about, /under the supervision of Zifan Xie/);
   assert.match(about, /My research focuses on software testing and program analysis/);
   assert.doesNotMatch(about, /systems,I|of\s{2,}Professor/);
   assert.doesNotMatch(html, /GPA 3\.86|2025–26 academic year|\b1\/119\b/);
@@ -64,25 +64,24 @@ test('presents current research outcomes accurately', async () => {
   }
 
   assert.match(html, /ASE 2026\s*·\s*First Author[\s\S]*?Accepted/);
-  assert.match(html, /EMNLP 2026\s*·\s*Fourth Author[\s\S]*?Accepted/);
-  assert.match(html, /Under Review/);
+  assert.match(html, /Findings of EMNLP 2026\s*·\s*Fourth Author[\s\S]*?Accepted/);
   assert.match(html, /<time datetime="2026-10">2026\.10<\/time>[\s\S]*?National Scholarship/);
-  assert.doesNotMatch(html, /Submitted\s*·\s*(ASE 2026|EMNLP 2026)/i);
-  assert.doesNotMatch(html, /Accepted\s*·\s*SIGMOD 2027/i);
+  assert.doesNotMatch(html, /Submitted\s*·\s*(ASE 2026|EMNLP 2026|SIGMOD 2027)/i);
 
   assert.ok(html.includes('href="https://conf.researchr.org/details/ase-2026/ase-2026-research-track/248/Testing-Static-Analyzers-via-Semantic-Preserving-Mutators-Learned-from-Real-World-Ref"'));
-  assert.ok(html.includes('href="https://2026.emnlp.org/"'));
+  assert.match(html, /href="https:\/\/aclanthology\.org\/2026\.findings-emnlp\.797\/"[^>]*>CoEffi:/);
+  assert.match(html, /Jiahui Lin, Jingrui Zhang, Zixuan Zhang, <strong>Meilin Li<\/strong>, Man Fu, Siyao Yu, Weifeng Sun, Meng Yan/);
 });
 
-test('withholds the under-review vector DBMS manuscript identity', async () => {
+test('lists the accepted SIGMOD paper without a manuscript link or placeholder', async () => {
   const html = await readProjectFile('index.html');
   const publicationEntries = html.match(/<article class="publication-row(?: featured-publication)?">[\s\S]*?<\/article>/g) ?? [];
-  const sigmodEntry = publicationEntries.find((entry) => entry.includes('Under Review'));
+  const sigmodEntry = publicationEntries.find((entry) => entry.includes('SIGMOD 2027'));
 
-  assert.ok(sigmodEntry, 'the under-review status entry must remain visible');
-  assert.match(html, /Under Review/);
-  assert.match(sigmodEntry, /Title withheld during peer review\./);
-  assert.doesNotMatch(sigmodEntry, /Meilin Li et al\./i);
+  assert.ok(sigmodEntry, 'the SIGMOD 2027 paper must be visible');
+  assert.match(sigmodEntry, /SIGMOD 2027 · First Author<\/span><span class="status accepted">Accepted<\/span>/);
+  assert.match(sigmodEntry, /<h3>Detecting Logic Bugs in Vector DBMSs via Formally Verified Ranking-Aware Vector Transformation<\/h3>/);
+  assert.doesNotMatch(sigmodEntry, /<a\b|<img\b|Under Review|Title withheld/i);
 });
 
 test('presents the requested Beyond the lab activities in order', async () => {
@@ -234,18 +233,15 @@ test('uses a wide, youthful academic treatment with readable type and a circular
   assert.match(css, /\.reveal\s*{[^}]*opacity:\s*1[^}]*animation:\s*none/s);
 });
 
-test('links public work and reserves responsive publication artwork', async () => {
+test('shows responsive paper figures and links the CoEffi overview to the official PDF', async () => {
   const html = await readProjectFile('index.html');
   const css = await readProjectFile('assets/css/styles.css');
-  const svgArtwork = [
-    'assets/img/publications/coeffi-teaser.svg',
-    'assets/img/publications/under-review-teaser.svg',
-  ];
-
-  for (const path of svgArtwork) {
-    assert.ok(html.includes(`src="${path}"`), `${path} must be used by a publication`);
-    assert.match(await readProjectFile(path), /<svg[^>]+viewBox="0 0 640 360"/);
-  }
+  const coeffiArtwork = 'assets/img/publications/coeffi-teaser.png';
+  const figure = await readFile(projectFile(coeffiArtwork));
+  assert.equal(figure.toString('ascii', 1, 4), 'PNG');
+  assert.match(html, /href="https:\/\/aclanthology\.org\/2026\.findings-emnlp\.797\.pdf#page=4"[^>]*>\s*<img src="assets\/img\/publications\/coeffi-teaser\.png"/);
+  assert.ok(html.includes(`width="${figure.readUInt32BE(16)}" height="${figure.readUInt32BE(20)}"`));
+  assert.doesNotMatch(html, /placeholder|under-review-teaser/i);
 
   const safuzzerArtwork = 'assets/img/publications/safuzzer-teaser.png';
   assert.match(html, /src="assets\/img\/publications\/safuzzer-teaser\.png"[^>]+width="1059"[^>]+height="734"/);
