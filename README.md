@@ -1,6 +1,6 @@
 # Meilin Li · Academic Homepage
 
-An English-first academic homepage for **Meilin Li / 李美霖**, an undergraduate in Software Engineering at Chongqing University. The site presents a concise biography, news, publications, honors, and activities in a compact profile-rail layout inspired by modern academic CVs.
+An English-first academic homepage for **Meilin Li / 李美霖**, an undergraduate in Software Engineering at Chongqing University. The site presents a research profile, news timeline, publications, honors, and activities.
 
 ## Live site
 
@@ -27,8 +27,9 @@ The Node test suite checks page structure, publication statuses, privacy boundar
 ## Project structure
 
 - `index.html` — public profile content, metadata, navigation, publications, news, and honors.
-- `assets/css/styles.css` — visual system, sticky profile rail, themes, responsive layout, and reduced-motion behavior.
-- `assets/js/main.js` — persistent theme preference and active-section navigation.
+- `assets/css/styles.css` — typography, themes, responsive layout, and reduced-motion behavior.
+- `assets/js/main.js` — theme persistence, section navigation, mobile menu, and news expansion.
+- `assets/fonts/` — locally hosted DM Sans and Newsreader variable fonts with their SIL Open Font Licenses.
 - `assets/img/meilin-li.jpg` — the locally hosted profile photograph.
 - `assets/favicon.svg` — the `LML` monogram.
 - `tests/site.test.mjs` — automated content, privacy, accessibility, layout, and interaction contracts.
@@ -36,7 +37,7 @@ The Node test suite checks page structure, publication statuses, privacy boundar
 
 ## Updating content
 
-- Add recent events to the `#news` section in `index.html`, newest first.
+- Add events to `#news` in reverse chronological order. Keep the four most recent items in the first list, move older items to `#earlier`, and mark the newest item with `latest`.
 - Update research outcomes in `#publications`; keep accepted and under-review statuses exact.
 - Add only selected, confirmed items to `#honors`.
 - Add external buttons only when a verified public URL exists.

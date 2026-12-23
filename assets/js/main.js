@@ -1,7 +1,7 @@
 const THEME_KEY = 'leemeii-theme';
 const THEME_COLORS = Object.freeze({
   light: '#ffffff',
-  dark: '#0f172a',
+  dark: '#0f1b2b',
 });
 
 export function resolveTheme(storedTheme, _prefersDark) {
@@ -108,7 +108,7 @@ export function applyActiveLink(links, activeId) {
   }
 }
 
-export function initializeSectionNavigation({ links, sections, observerFactory }) {
+export function initializeSectionNavigation({ links, sections, observerFactory, viewport }) {
   if (typeof observerFactory !== 'function' || sections.length === 0 || links.length === 0) {
     return null;
   }
@@ -123,6 +123,19 @@ export function initializeSectionNavigation({ links, sections, observerFactory }
   let currentId = sectionOrder[0];
   applyActiveLink(links, currentId);
 
+  // The last two sections can both be visible when there is no room left to scroll.
+  function updateCurrentLink() {
+    let activeId = currentId;
+    if (viewport && viewport.scrollY + viewport.innerHeight >= viewport.document.documentElement.scrollHeight - 2) {
+      const target = sections.find((section) => '#' + section.id === viewport.location.hash);
+      activeId = target && target.getBoundingClientRect().top >= 0 ? target.id : sectionOrder.at(-1);
+    }
+    applyActiveLink(links, activeId);
+  }
+
+  viewport?.addEventListener('hashchange', updateCurrentLink);
+  viewport?.addEventListener('scrollend', updateCurrentLink);
+
   const observer = observerFactory((entries) => {
     for (const entry of entries) {
       if (sectionIds.has(entry.target?.id)) {
@@ -131,7 +144,7 @@ export function initializeSectionNavigation({ links, sections, observerFactory }
     }
 
     currentId = resolveActiveSection(visibilityById.values(), sectionOrder, currentId);
-    applyActiveLink(links, currentId);
+    updateCurrentLink();
   }, {
     rootMargin: '-22% 0px -58% 0px',
     threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
@@ -154,10 +167,55 @@ export function initializeBrowserNavigation(windowRef, documentRef) {
     ? (callback, options) => new Observer(callback, options)
     : null;
 
-  return initializeSectionNavigation({ links, sections, observerFactory });
+  return initializeSectionNavigation({ links, sections, observerFactory, viewport: windowRef });
+}
+
+export function initializeNews(button, earlier, count) {
+  if (!button || !earlier) return;
+  const label = button.querySelector('span');
+  function setExpanded(expanded) {
+    earlier.hidden = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+    label.textContent = expanded ? 'Show less' : `View all ${count}`;
+  }
+
+  setExpanded(false);
+  button.addEventListener('click', () => setExpanded(earlier.hidden));
+}
+
+export function initializeMenu(doc) {
+  const navbar = doc.querySelector('.navbar');
+  const button = doc.getElementById('menu');
+  if (!navbar || !button) return;
+
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    navbar.classList.toggle('open', open);
+  }
+
+  button.addEventListener('click', () => {
+    const opening = button.getAttribute('aria-expanded') !== 'true';
+    setOpen(opening);
+    if (opening) navbar.querySelector('[data-section-link]')?.focus();
+  });
+  doc.addEventListener('click', (event) => {
+    if (!button.contains(event.target)) setOpen(false);
+  });
+  doc.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  navbar.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !navbar.contains(event.relatedTarget)) setOpen(false);
+  });
 }
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initializeBrowserTheme(window, document);
   initializeBrowserNavigation(window, document);
+  initializeMenu(document);
+  initializeNews(document.querySelector('.expand'), document.getElementById('earlier'),
+    document.querySelectorAll('.timeline li').length);
 }

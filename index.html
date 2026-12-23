@@ -1,212 +1,154 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Meilin Li is a Software Engineering undergraduate at Chongqing University researching software testing, static analysis, vector databases, and intelligent code generation.">
-    <meta name="theme-color" content="#ffffff">
-    <meta property="og:title" content="Meilin Li · Academic Homepage">
-    <meta property="og:description" content="Research in dependable software, program analysis, database testing, and code intelligence.">
-    <meta property="og:type" content="website">
-    <title>Meilin Li · Academic Homepage</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script>
-      let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem('leemeii-theme');
-      } catch {}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meilin Li · 李美霖</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg">
+  <meta name="description" content="Meilin Li is a Software Engineering undergraduate at Chongqing University researching software testing, static analysis, vector databases, and intelligent code generation.">
+  <meta property="og:title" content="Meilin Li · Academic Homepage">
+  <meta property="og:description" content="Research in dependable software, program analysis, database testing, and code intelligence.">
+  <meta property="og:type" content="website">
+  <script>
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('leemeii-theme');
+    } catch {}
 
-      document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
-        ? savedTheme
-        : 'light';
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <nav class="site-nav section-nav" aria-label="Primary navigation">
-      <a class="site-brand" href="#about">Meilin Li</a>
-      <a data-section-link href="#about" aria-current="location">About</a>
-      <a data-section-link href="#news">News</a>
-      <a data-section-link href="#publications">Publications</a>
-      <a data-section-link href="#honors">Honors</a>
-      <a data-section-link href="#activities">Activities</a>
+    document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+      ? savedTheme
+      : 'light';
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>#earlier[hidden]{display:block!important}.expand,#menu,#theme{display:none}.navbar{height:auto;flex-wrap:wrap;padding:12px 0}.navbar .nav-links{display:flex;flex-wrap:wrap;position:static;gap:10px;padding:0}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="mast">
+    <nav aria-label="Primary navigation" class="wrap navbar">
+      <a class="brand" href="#about" aria-label="Meilin Li home">
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
+          <path d="m5 12 15-8 15 8v16l-15 8-15-8zM5 12l15 8 15-8M20 20v16M5 28l15-8V4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <g fill="currentColor"><circle cx="5" cy="12" r="3.5"/><circle cx="20" cy="4" r="3.5"/><circle cx="35" cy="12" r="3.5"/><circle cx="20" cy="36" r="3.5"/><circle cx="5" cy="28" r="3.5"/></g>
+          <circle cx="20" cy="20" r="4" fill="var(--tone)"/>
+        </svg>Meilin Li
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a data-section-link href="#about" aria-current="location">About</a>
+        <a data-section-link href="#news">News</a>
+        <a data-section-link href="#publications">Publications</a>
+        <a data-section-link href="#honors">Honors</a>
+        <a data-section-link href="#activities">Activities</a>
+      </div>
+      <button id="theme" data-theme-toggle type="button" aria-label="Switch to dark theme"><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M19 5l-1.4 1.4M5 19l1.4-1.4M19 19l-1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z"/></svg></button>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><svg class="ico menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </nav>
-
-    <div class="page-shell">
-      <aside class="profile-rail" aria-label="Profile and site navigation">
-        <div class="profile-photo-frame">
-          <img class="profile-photo" src="assets/img/meilin-li.jpg" alt="Meilin Li hiking in the mountains" width="1279" height="1848" fetchpriority="high">
+  </header>
+  <main id="main-content">
+    <section id="about" class="intro" aria-labelledby="name">
+      <div class="wrap hero">
+        <div class="hello">
+          <h1 id="name">Meilin Li <span lang="zh-CN">李美霖</span></h1>
+          <p class="affiliation">Software Engineering <span>·</span> Chongqing University</p>
         </div>
-
-        <header class="identity reveal reveal-1">
-          <p class="identity-kicker">Chongqing · China</p>
-          <h1>Meilin Li <span lang="zh-CN">李美霖</span></h1>
-          <p class="identity-role">Undergraduate in Software Engineering</p>
-          <p class="identity-school">Chongqing University</p>
+        <div class="bio">
+          <p>I am an undergraduate at Chongqing University, where I enrolled in 2024 and currently rank first in my major.</p>
+          <p>Under the supervision of <b>Zifan Xie</b>, I study software testing and program analysis, with a focus on <a href="#ase">static analyzers</a> and <a href="#sigmod">vector database systems</a>.</p>
+          <div class="contacts">
+            <a href="mailto:Leemeii@stu.cqu.edu.cn"><svg class="ico mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2M3 6l9 7 9-7"/></svg>Leemeii@stu.cqu.edu.cn</a>
+            <a href="https://github.com/leemeii" target="_blank" rel="noopener noreferrer"><svg class="ico github" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4.5c0-1 .2-1.7.9-2-4-.5-6.6-2.2-6.6-6.3 0-1.2.4-2.4 1.4-3.4-.6-1.7-.2-3.3.2-3.9C6.4 2 8 3 9 3.6a13 13 0 0 1 6 0c1-.6 2.6-1.6 4.1-1.7.4.6.8 2.2.2 3.9 1 1 1.4 2.2 1.4 3.4 0 4.1-2.6 5.8-6.6 6.3.7.3.9 1 .9 2V22M9 19c-5 1.5-4-2.5-7-3.5"/></svg>GitHub<svg class="ico external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <span class="availability"><i></i>Open to research collaborations</span>
+          </div>
+        </div>
+        <div class="portrait">
+          <img class="mesh" src="assets/img/mesh.svg" alt="" width="640" height="320">
+          <figure class="headshot">
+            <div class="crop"><img class="profile-photo" fetchpriority="high" src="assets/img/meilin-li.jpg" alt="Meilin Li hiking in the mountains" width="1279" height="1848"></div>
+            <figcaption><svg class="ico pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Chongqing, China</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <div class="wrap content">
+      <section id="news" aria-labelledby="news-title">
+        <header class="heading">
+          <h2 id="news-title">Recent updates</h2>
+          <button class="expand" type="button" aria-expanded="false" aria-controls="earlier"><span>View all 7</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         </header>
-
-        <div class="profile-links reveal reveal-3">
-          <a href="mailto:Leemeii@stu.cqu.edu.cn">
-            <span>Email</span>
-            <strong>Leemeii@stu.cqu.edu.cn</strong>
-          </a>
-          <a href="https://github.com/leemeii" target="_blank" rel="noopener noreferrer">
-            <span>GitHub</span>
-            <strong>@leemeii ↗</strong>
-          </a>
+        <ol class="timeline">
+          <li class="latest"><time datetime="2026-12">Dec 2026</time>
+            <p>My first-author paper on detecting logic bugs in vector DBMSs was accepted to <a href="#sigmod">SIGMOD 2027</a>.</p></li>
+          <li><time datetime="2026-11">Nov 2026</time>
+            <p>Named <strong>Chongqing University Person of the Year</strong>, an honor awarded to 10 undergraduates each year.</p></li>
+          <li><time datetime="2026-10">Oct 2026</time><p>Received the <strong>National Scholarship</strong>.</p></li>
+          <li><time datetime="2026-08">Aug 2026</time><p>I led our team to a <strong>National Second Prize</strong> in the National College Student Information Security Contest.</p></li>
+        </ol>
+        <ol class="timeline" id="earlier" start="5" hidden>
+          <li><time datetime="2026-08">Aug 2026</time><p>Our paper on efficient code generation, <a href="#coeffi">CoEffi</a>, was accepted to <strong>Findings of EMNLP 2026</strong>.</p></li>
+          <li><time datetime="2026-07">Jul 2026</time><p>Our paper on testing static analyzers was accepted to <a href="#ase">ASE 2026</a>. Kaixuan Li and I are co-first authors.</p></li>
+          <li><time datetime="2026-06">Jun 2026</time><p>Named a <strong>Chongqing Outstanding Student</strong>.</p></li>
+        </ol>
+      </section>
+      <section id="publications" aria-labelledby="pub-title">
+        <header class="heading"><h2 id="pub-title">Selected publications</h2></header>
+        <div class="publication-list">
+          <article id="sigmod" class="publication-row">
+            <div class="publication-visual" aria-hidden="true"></div>
+            <div class="publication-copy">
+              <p class="publication-meta"><span><strong class="publication-venue">SIGMOD 2027</strong> · First Author</span><span class="status accepted">Accepted</span></p>
+              <h3>Detecting Logic Bugs in Vector DBMSs via Ranking-Preserving Vector Transformations</h3>
+              <p class="publication-authors"><strong>Meilin Li</strong>, <span>Zifan Xie</span>, <span>Shiyu Qiu</span>, <span>Maolin Sun</span>, <span>Ming Wen</span>, <span>Hongyu Zhang</span></p>
+            </div>
+          </article>
+          <article id="ase" class="publication-row">
+            <figure class="publication-visual">
+              <img src="assets/img/publications/safuzzer-teaser.png" alt="SAFuzzer workflow overview" width="1059" height="734" loading="lazy">
+            </figure>
+            <div class="publication-copy">
+              <p class="publication-meta"><span><strong class="publication-venue">ASE 2026</strong> · Co-first Author</span><span class="status accepted">Accepted</span></p>
+              <h3><a class="publication-title-link" href="https://conf.researchr.org/details/ase-2026/ase-2026-research-track/248/Testing-Static-Analyzers-via-Semantic-Preserving-Mutators-Learned-from-Real-World-Ref" target="_blank" rel="noopener noreferrer">Testing Static Analyzers via Semantic-Preserving Mutators Learned from Real-World Refactoring Practice <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14M4 7v9h9"/></svg></a></h3>
+              <p class="publication-authors"><strong>Meilin Li<sup>*</sup></strong>, <span>Kaixuan Li<sup>*</sup></span>, <span>Zifan Xie</span>, <span>Shiyu Qiu</span>, <span>Ming Wen</span>, <span>Maolin Sun</span>, <span>Hongyu Zhang</span></p>
+              <p class="publication-note"><sup>*</sup> Equal contribution</p>
+            </div>
+          </article>
+          <article id="coeffi" class="publication-row">
+            <a class="publication-visual" href="https://aclanthology.org/2026.findings-emnlp.797.pdf#page=4" target="_blank" rel="noopener noreferrer">
+              <img src="assets/img/publications/coeffi-teaser.png" alt="View the CoEffi framework in Figure 2 of the paper (PDF, page 4)" width="1320" height="750" loading="lazy">
+            </a>
+            <div class="publication-copy">
+              <p class="publication-meta"><span><strong class="publication-venue">Findings of EMNLP 2026</strong> · Fourth Author</span><span class="status accepted">Accepted</span></p>
+              <h3><a class="publication-title-link" href="https://aclanthology.org/2026.findings-emnlp.797/" target="_blank" rel="noopener noreferrer">CoEffi: Enhance Efficient Code Generation via Dynamic Collaborative Decoding <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14M4 7v9h9"/></svg></a></h3>
+              <p class="publication-authors"><span>Jiahui Lin</span>, <span>Jingrui Zhang</span>, <span>Zixuan Zhang</span>, <strong>Meilin Li</strong>, <span>Man Fu</span>, <span>Siyao Yu</span>, <span>Weifeng Sun</span>, <span>Meng Yan</span></p>
+            </div>
+          </article>
         </div>
-
-        <button class="theme-toggle reveal reveal-4" type="button" data-theme-toggle aria-label="Switch to dark theme">
-          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-orb"></span></span>
-          <span class="theme-toggle-text">Light</span>
-        </button>
-      </aside>
-
-      <main class="content-column" id="main-content">
-        <section class="content-section about-section reveal reveal-1" id="about" aria-labelledby="about-title">
-          <div class="section-label"><span>01</span><p>About</p></div>
-          <div class="about-copy">
-            <p class="availability"><span aria-hidden="true"></span>Open to research conversations &amp; collaboration</p>
-            <h2 id="about-title">About Me</h2>
-            <p class="lead">
-              I am a 2024-entry undergraduate in Software Engineering at Chongqing University, where I currently rank first in my major. I conduct my research under the supervision of Zifan Xie.
-            </p>
-            <p>
-              My research focuses on software testing and program analysis, with a particular interest in static analyzers and vector database systems. 
-            </p>
-          </div>
-        </section>
-
-        <section class="content-section" id="news" aria-labelledby="news-title">
-          <header class="section-heading">
-            <div class="section-label"><span>02</span><p>News</p></div>
-            <h2 id="news-title">Recent updates</h2>
-          </header>
-          <ol class="news-list">
-            <li class="news-row">
-              <time datetime="2026-12">2026.12</time>
-              <span class="news-mark">Paper</span>
-              <p>My first-author paper on detecting logic bugs in vector DBMSs was accepted to <strong>SIGMOD 2027</strong>.</p>
-            </li>
-            <li class="news-row news-highlight">
-              <time datetime="2026-11">2026.11</time>
-              <span class="news-mark">Honor</span>
-              <p>Named <strong>Chongqing University Person of the Year</strong>, an honor awarded to only 10 undergraduates each year.</p>
-            </li>
-            <li class="news-row">
-              <time datetime="2026-10">2026.10</time>
-              <span class="news-mark">Honor</span>
-              <p>Received the <strong>National Scholarship</strong>.</p>
-            </li>
-            <li class="news-row">
-              <time datetime="2026-08">2026.08</time>
-              <span class="news-mark">Award</span>
-              <p>Our team received the <strong>National Second Prize</strong> in the National College Student Information Security Contest. I served as team leader.</p>
-            </li>
-            <li class="news-row">
-              <time datetime="2026-08">2026.08</time>
-              <span class="news-mark">Paper</span>
-              <p>Our work on efficient code generation was accepted to <strong>EMNLP 2026</strong>.</p>
-            </li>
-            <li class="news-row">
-              <time datetime="2026-07">2026.07</time>
-              <span class="news-mark">Paper</span>
-              <p>Our paper on testing static analyzers was accepted to <strong>ASE 2026</strong>. Kaixuan Li and I are co-first authors.</p>
-            </li>
-            <li class="news-row">
-              <time datetime="2026-06">2026.06</time>
-              <span class="news-mark">Honor</span>
-              <p>Named a <strong>Chongqing Outstanding Student</strong>.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section class="content-section" id="publications" aria-labelledby="publications-title">
-          <header class="section-heading">
-            <div class="section-label"><span>03</span><p>Publications</p></div>
-            <h2 id="publications-title">Selected work</h2>
-          </header>
-          <div class="publication-list">
-            <article class="publication-row featured-publication">
-              <div class="publication-visual" aria-hidden="true"></div>
-              <div class="publication-copy">
-                <p class="publication-meta"><span><strong class="publication-venue">SIGMOD 2027</strong> · First Author</span><span class="status accepted">Accepted</span></p>
-                <h3>Detecting Logic Bugs in Vector DBMSs via Ranking-Preserving Vector Transformations</h3>
-                <p class="publication-authors"><strong>Meilin Li</strong>, <span>Zifan Xie</span>, <span>Shiyu Qiu</span>, <span>Maolin Sun</span>, <span>Ming Wen</span>, <span>Hongyu Zhang</span></p>
-              </div>
-            </article>
-            <article class="publication-row">
-              <figure class="publication-visual">
-                <img src="assets/img/publications/safuzzer-teaser.png" alt="SAFuzzer workflow overview" width="1059" height="734" loading="lazy">
-              </figure>
-              <div class="publication-copy">
-                <p class="publication-meta"><span><strong class="publication-venue">ASE 2026</strong> · Co-first Author</span><span class="status accepted">Accepted</span></p>
-                <h3><a class="publication-title-link" href="https://conf.researchr.org/details/ase-2026/ase-2026-research-track/248/Testing-Static-Analyzers-via-Semantic-Preserving-Mutators-Learned-from-Real-World-Ref" target="_blank" rel="noopener noreferrer">Testing Static Analyzers via Semantic-Preserving Mutators Learned from Real-World Refactoring Practice <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14M4 7v9h9"/></svg></a></h3>
-                <p class="publication-authors"><strong>Meilin Li<sup>*</sup></strong>, <span>Kaixuan Li<sup>*</sup></span>, <span>Zifan Xie</span>, <span>Shiyu Qiu</span>, <span>Ming Wen</span>, <span>Maolin Sun</span>, <span>Hongyu Zhang</span></p>
-                <p class="publication-note"><sup>*</sup> Equal contribution</p>
-              </div>
-            </article>
-            <article class="publication-row">
-              <a class="publication-visual" href="https://aclanthology.org/2026.findings-emnlp.797.pdf#page=4" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/publications/coeffi-teaser.png" alt="View the CoEffi framework in Figure 2 of the paper (PDF, page 4)" width="1320" height="750" loading="lazy">
-              </a>
-              <div class="publication-copy">
-                <p class="publication-meta"><span><strong class="publication-venue">Findings of EMNLP 2026</strong> · Fourth Author</span><span class="status accepted">Accepted</span></p>
-                <h3><a class="publication-title-link" href="https://aclanthology.org/2026.findings-emnlp.797/" target="_blank" rel="noopener noreferrer">CoEffi: Enhance Efficient Code Generation via Dynamic Collaborative Decoding <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14M4 7v9h9"/></svg></a></h3>
-                <p class="publication-authors"><span>Jiahui Lin</span>, <span>Jingrui Zhang</span>, <span>Zixuan Zhang</span>, <strong>Meilin Li</strong>, <span>Man Fu</span>, <span>Siyao Yu</span>, <span>Weifeng Sun</span>, <span>Meng Yan</span></p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="content-section" id="honors" aria-labelledby="honors-title">
-          <header class="section-heading">
-            <div class="section-label"><span>04</span><p>Honors</p></div>
-            <h2 id="honors-title">Honors &amp; awards</h2>
-          </header>
+      </section>
+      <section id="honors" aria-labelledby="honors-title">
+        <header class="heading"><h2 id="honors-title">Honors &amp; awards</h2></header>
+        <div class="awards">
+          <div class="year"><span>2026</span></div>
           <ul class="honor-list">
-            <li><time>2026</time><p><strong>Chongqing University Person of the Year</strong><span>One of only 10 undergraduates selected each year</span></p></li>
-            <li><time>2026</time><p><strong>Xiaomi Special Scholarship</strong></p></li>
-            <li><time>2026</time><p><strong>National Scholarship</strong><span>National undergraduate academic honor</span></p></li>
-            <li><time>2026</time><p><strong>National Second Prize</strong><span>National College Student Information Security Contest · Team Leader</span></p></li>
-            <li><time>2026</time><p><strong>Chongqing Outstanding Student</strong><span>Municipal-level comprehensive honor</span></p></li>
+            <li><p><strong>Chongqing University Person of the Year</strong><span>One of only 10 undergraduates selected each year</span></p></li>
+            <li><p><strong>Xiaomi Special Scholarship</strong></p></li>
+            <li><p><strong>National Scholarship</strong><span>National undergraduate academic honor</span></p></li>
+            <li><p><strong>National Second Prize</strong><span>National College Student Information Security Contest · Team Leader</span></p></li>
+            <li><p><strong>Chongqing Outstanding Student</strong><span>Municipal-level comprehensive honor</span></p></li>
           </ul>
-        </section>
-
-        <section class="content-section" id="activities" aria-labelledby="activities-title">
-          <header class="section-heading">
-            <div class="section-label"><span>05</span><p>Activities</p></div>
-            <h2 id="activities-title">Beyond the lab</h2>
-          </header>
-          <div class="activity-grid">
-            <article class="activity-feature">
-              <p class="activity-index">A / 01</p>
-              <h3><a class="activity-title-link" href="https://www.xiaohongshu.com/user/profile/5acc96a911be1002cdc6703b" target="_blank" rel="noopener noreferrer">Social media entrepreneur <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14M4 7v9h9"/></svg></a></h3>
-              <p>I create content about learning methods, software engineering, and research reflections on Xiaohongshu.</p>
-              <dl><div><dt>550,000+</dt><dd>Content reads</dd></div><div><dt>110,000+</dt><dd>Likes &amp; saves</dd></div></dl>
-            </article>
-            <article>
-              <p class="activity-index">A / 02</p>
-              <h3>Badminton enthusiast</h3>
-              <p>I am an avid badminton player and regularly take part in university competitions, including the Chongda Cup.</p>
-            </article>
-            <article>
-              <p class="activity-index">A / 03</p>
-              <h3>Long-distance runner</h3>
-              <p>I enjoy long-distance running and take part in marathon and half-marathon events.</p>
-            </article>
-          </div>
-        </section>
-
-        <footer class="site-footer">
-          <p>© 2026 Meilin Li</p>
-          <p>Research grows where curiosity meets evidence.</p>
-        </footer>
-      </main>
+        </div>
+      </section>
+      <section id="activities" aria-labelledby="activities-title">
+        <header class="heading"><h2 id="activities-title">Beyond the lab</h2></header>
+        <div class="life">
+          <article><h3><a href="https://www.xiaohongshu.com/user/profile/5acc96a911be1002cdc6703b" target="_blank" rel="noopener noreferrer">Writing on Xiaohongshu <svg class="ico external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+            <p>I write about study methods, software engineering and my research experience.</p><p class="stats"><b>550,000+</b> reads <b>110,000+</b> likes &amp; saves</p></article>
+          <article><h3>Badminton</h3><p>I compete in university tournaments, including the Chongda Cup.</p></article>
+          <article><h3>Distance running</h3><p>I participate in half marathons and marathons.</p></article>
+        </div>
+      </section>
+      <footer><span>© 2026 Meilin Li</span><a href="#about">Back to top <svg class="ico up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
     </div>
-
-    <script type="module" src="assets/js/main.js"></script>
-  </body>
+  </main>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
 </html>

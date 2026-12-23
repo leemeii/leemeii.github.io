@@ -11,7 +11,7 @@ async function readProjectFile(path) {
 
 test('publishes an English-first bilingual academic structure', async () => {
   const html = await readProjectFile('index.html');
-  const about = html.match(/<section class="content-section about-section[\s\S]*?<\/section>/)?.[0];
+  const about = html.match(/<section id="about"[\s\S]*?<\/section>/)?.[0];
   const sectionIds = ['about', 'news', 'publications', 'honors', 'activities'];
   const requiredIds = ['main-content', ...sectionIds];
 
@@ -24,8 +24,8 @@ test('publishes an English-first bilingual academic structure', async () => {
   assert.match(html, /Software Engineering/);
   assert.match(html, /rank(?:ed)? first in my major/i);
   assert.ok(about, 'the About Me section must remain visible');
-  assert.match(about, /under the supervision of Zifan Xie/);
-  assert.match(about, /My research focuses on software testing and program analysis/);
+  assert.match(about, /Under the supervision of <b>Zifan Xie<\/b>/);
+  assert.match(about, /I study software testing and program analysis/);
   assert.doesNotMatch(about, /systems,I|of\s{2,}Professor/);
   assert.doesNotMatch(html, /GPA 3\.86|2025–26 academic year|\b1\/119\b/);
 
@@ -64,10 +64,10 @@ test('presents current research outcomes accurately', async () => {
   }
 
   assert.match(html, /<strong class="publication-venue">ASE 2026<\/strong> · Co-first Author[\s\S]*?Accepted/);
-  assert.match(html, /<strong>ASE 2026<\/strong>\. Kaixuan Li and I are co-first authors\./);
+  assert.match(html, /<a href="#ase">ASE 2026<\/a>\. Kaixuan Li and I are co-first authors\./);
   assert.match(html, /<p class="publication-note"><sup>\*<\/sup> Equal contribution<\/p>/);
   assert.match(html, /<strong class="publication-venue">Findings of EMNLP 2026<\/strong> · Fourth Author[\s\S]*?Accepted/);
-  assert.match(html, /<time datetime="2026-10">2026\.10<\/time>[\s\S]*?National Scholarship/);
+  assert.match(html, /<time datetime="2026-10">Oct 2026<\/time>[\s\S]*?National Scholarship/);
   assert.doesNotMatch(html, /Submitted\s*·\s*(ASE 2026|EMNLP 2026|SIGMOD 2027)/i);
 
   assert.ok(html.includes('href="https://conf.researchr.org/details/ase-2026/ase-2026-research-track/248/Testing-Static-Analyzers-via-Semantic-Preserving-Mutators-Learned-from-Real-World-Ref"'));
@@ -87,7 +87,7 @@ test('lists only the authors in paper order and highlights Meilin Li', async () 
 
 test('lists SIGMOD first with an empty image frame, followed by ASE and EMNLP', async () => {
   const html = await readProjectFile('index.html');
-  const publicationEntries = html.match(/<article class="publication-row(?: featured-publication)?">[\s\S]*?<\/article>/g) ?? [];
+  const publicationEntries = html.match(/<article id="[^"]+" class="publication-row">[\s\S]*?<\/article>/g) ?? [];
   const venues = publicationEntries.map((entry) => entry.match(/<strong class="publication-venue">([^<]+)<\/strong>/)?.[1]);
   assert.deepEqual(venues, ['SIGMOD 2027', 'ASE 2026', 'Findings of EMNLP 2026']);
   const [sigmodEntry] = publicationEntries;
@@ -100,12 +100,12 @@ test('lists SIGMOD first with an empty image frame, followed by ASE and EMNLP', 
 
 test('presents the requested Beyond the lab activities in order', async () => {
   const html = await readProjectFile('index.html');
-  const activities = html.match(/<section class="content-section" id="activities"[\s\S]*?<\/section>/)?.[0];
+  const activities = html.match(/<section id="activities"[\s\S]*?<\/section>/)?.[0];
 
   assert.ok(activities, 'the activities section must remain visible');
   assert.match(
     activities,
-    /Social media entrepreneur[\s\S]*?Xiaohongshu[\s\S]*?Badminton enthusiast[\s\S]*?Chongda Cup[\s\S]*?Long-distance runner[\s\S]*?marathon/i,
+    /Writing on Xiaohongshu[\s\S]*?Badminton[\s\S]*?Chongda Cup[\s\S]*?Distance running[\s\S]*?marathon/i,
   );
   assert.doesNotMatch(activities, /Social practice|Hundred People, Hundred Classes/i);
   assert.ok(activities.includes('href="https://www.xiaohongshu.com/user/profile/5acc96a911be1002cdc6703b"'));
@@ -173,12 +173,11 @@ test('ships an accessible responsive stylesheet for every declared visual mode',
   assert.match(css, /:root\s*{[^}]*--paper:/s);
   assert.match(css, /\[data-theme="dark"\]\s*{/);
   assert.match(css, /:focus-visible/);
-  assert.match(css, /@media\s*\(max-width:\s*900px\)/);
-  assert.match(css, /@media\s*\(max-width:\s*640px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*800px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*600px\)/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(css, /overflow-x:\s*(?:hidden|clip)/);
 
-  const cssColor = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))?.[1];
   const channel = (value) => {
     const normalized = value / 255;
     return normalized <= 0.04045
@@ -196,56 +195,33 @@ test('ships an accessible responsive stylesheet for every declared visual mode',
     return (values[0] + 0.05) / (values[1] + 0.05);
   };
 
-  const field = cssColor('field');
-  const fieldAccent = cssColor('field-accent');
-  const fieldMuted = cssColor('field-muted');
-  assert.ok(field && fieldAccent && fieldMuted, 'field contrast tokens must be declared');
-  assert.ok(contrast(fieldAccent, field) >= 4.5);
-  assert.ok(contrast(fieldMuted, field) >= 4.5);
-  assert.match(css, /\.featured-publication\s*{[^}]*background:\s*var\(--paper-raised\)/s);
-  assert.match(css, /\.publication-venue\s*{[^}]*color:\s*var\(--venue\)/s);
-  assert.ok(contrast(cssColor('venue'), cssColor('paper')) >= 4.5);
-  assert.match(css, /\.featured-publication \.publication-copy > p\s*{[^}]*color:\s*var\(--ink-soft\)/s);
+  for (const selector of [':root', '[data-theme="dark"]']) {
+    const palette = css.split(selector + ' {')[1].split('}')[0];
+    const cssColor = (name) => palette.match(new RegExp('--' + name + ':\\s*(#[0-9a-f]{6})', 'i'))?.[1];
+    for (const token of ['ink', 'text', 'tone', 'muted', 'red']) {
+      assert.ok(contrast(cssColor(token), cssColor('bg')) >= 4.5, selector + ' ' + token);
+    }
+  }
+  assert.match(css, /\.publication-venue\s*{[^}]*color:\s*var\(--red\)/s);
 });
 
-test('ships the sticky academic rail and narrow-screen fallback', async () => {
-  const css = await readProjectFile('assets/css/styles.css');
-
-  assert.match(css, /\.page-shell\s*{[^}]*display:\s*grid/s);
-  assert.match(css, /\.profile-rail\s*{[^}]*position:\s*sticky/s);
-  assert.match(
-    css,
-    /grid-template-columns:\s*(?:minmax\([^;]+|\d+px)\s+minmax\(0,\s*1fr\)/,
-  );
-  assert.match(css, /@media\s*\(max-width:\s*900px\)/);
-  assert.match(css, /@media\s*\(max-width:\s*640px\)/);
-  assert.match(css, /overflow-wrap:\s*anywhere/);
-  assert.match(css, /overflow-x:\s*(?:hidden|clip)/);
-  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-});
-
-test('uses a wide, youthful academic treatment with readable type and a circular portrait', async () => {
+test('serves the academic layout and both local fonts without comparison controls', async () => {
   const html = await readProjectFile('index.html');
   const css = await readProjectFile('assets/css/styles.css');
-
-  assert.match(html, /<nav class="site-nav section-nav"/);
-  assert.match(html, /<div class="profile-photo-frame">\s*<img[^>]+class="profile-photo"/s);
-  assert.match(css, /--paper:\s*#ffffff/);
-  assert.match(css, /--shell:\s*calc\(100vw\s*-\s*192px\)/);
-  assert.match(css, /--accent:\s*#1e4f91/);
-  assert.match(css, /\.page-shell\s*{[^}]*grid-template-columns:\s*270px\s+minmax\(0,\s*1fr\)/s);
-  assert.match(css, /\.content-column\s*{[^}]*max-width:\s*none/s);
-  assert.match(css, /\.site-nav\s*{[^}]*position:\s*sticky/s);
-  assert.match(css, /body\s*{[^}]*background:\s*var\(--paper\)/s);
-  assert.match(css, /body\s*{[^}]*font-family:\s*var\(--sans\)[^}]*font-size:\s*18px/s);
-  assert.match(css, /\.site-nav a\s*{[^}]*font-size:\s*20px/s);
-  assert.match(css, /\.site-nav \.site-brand\s*{[^}]*font-size:\s*25px/s);
-  assert.match(css, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.site-nav a\s*{[^}]*font-size:\s*16px/s);
-  assert.match(css, /\.section-heading h2,[\s\S]*?\.about-copy h2\s*{[^}]*font-size:\s*31px/s);
-  assert.doesNotMatch(css, /radial-gradient/);
-  assert.match(css, /\.profile-photo-frame\s*{[^}]*width:\s*230px[^}]*height:\s*230px[^}]*overflow:\s*hidden[^}]*border-radius:\s*50%/s);
-  assert.match(css, /\.profile-photo\s*{[^}]*object-fit:\s*cover[^}]*transform:\s*scale\(1\.45\)/s);
-  assert.match(css, /\.reveal\s*{[^}]*opacity:\s*1[^}]*animation:\s*none/s);
+  assert.match(css, /\.mast\s*{[^}]*position:\s*sticky/s);
+  assert.match(css, /\.hero\s*{[^}]*display:\s*grid/s);
+  assert.match(css, /\.crop img\s*{[^}]*object-fit:\s*cover/s);
+  assert.match(css, /\.navbar\.open \.nav-links\s*{[^}]*display:\s*grid/s);
+  assert.match(html, /id="menu"[^>]+aria-expanded="false"[^>]+aria-controls="nav-links"/);
+  assert.doesNotMatch(html, /对比原版|返回新版|<iframe|data:image\//);
+  assert.match(html, /src="assets\/img\/mesh.svg" alt=""/);
+  assert.match(await readProjectFile('assets/img/mesh.svg'), /<svg[^>]+viewBox=/);
+  for (const font of ['dm-sans', 'newsreader']) {
+    assert.ok(css.includes('../fonts/' + font + '.ttf'));
+    const file = await readFile(projectFile('assets/fonts/' + font + '.ttf'));
+    assert.equal(file.readUInt32BE(0), 0x10000);
+    assert.match(await readProjectFile('assets/fonts/' + font + '-OFL.txt'), /SIL OPEN FONT LICENSE/i);
+  }
 });
 
 test('shows responsive paper figures and links the CoEffi overview to the official PDF', async () => {
@@ -261,26 +237,45 @@ test('shows responsive paper figures and links the CoEffi overview to the offici
   const safuzzerArtwork = 'assets/img/publications/safuzzer-teaser.png';
   assert.match(html, /src="assets\/img\/publications\/safuzzer-teaser\.png"[^>]+width="1059"[^>]+height="734"/);
   assert.ok((await readFile(projectFile(safuzzerArtwork))).length > 100_000);
-  assert.match(css, /\.publication-row\s*{[^}]*grid-template-columns:\s*260px\s+minmax\(0,\s*1fr\)/s);
+  assert.match(css, /\.publication-row\s*{[^}]*grid-template-columns:\s*206px\s+minmax\(0,\s*1fr\)/s);
   assert.match(css, /\.publication-visual\s*{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
   assert.match(css, /\.publication-visual img\s*{[^}]*object-fit:\s*contain/s);
-  assert.ok((html.match(/class="inline-icon"/g) ?? []).length >= 3);
+  assert.ok((html.match(/class="inline-icon"/g) ?? []).length >= 2);
 });
 
-test('leads with the December SIGMOD acceptance and highlights only the November honor', async () => {
+test('leads with the December SIGMOD acceptance and links all three papers from the timeline', async () => {
   const html = await readProjectFile('index.html');
-  const css = await readProjectFile('assets/css/styles.css');
-  const news = html.match(/<section class="content-section" id="news"[\s\S]*?<\/section>/)?.[0];
-
-  assert.ok(news, 'the news section must remain visible');
-  const rows = [...news.matchAll(/<li class="([^"]+)">([\s\S]*?)<\/li>/g)];
-  assert.match(rows[0][2], /<time datetime="2026-12">2026\.12<\/time>[\s\S]*first-author paper[\s\S]*accepted to <strong>SIGMOD 2027<\/strong>/);
+  const news = html.match(/<section id="news"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(news);
+  const rows = [...news.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(match => match[1]);
+  assert.match(rows[0], /datetime="2026-12">Dec 2026[\s\S]*first-author paper[\s\S]*accepted to <a href="#sigmod">SIGMOD 2027<\/a>/);
+  assert.match(rows[1], /datetime="2026-11">Nov 2026[\s\S]*Chongqing University Person of the Year/);
   assert.doesNotMatch(news, /Oxford|Cambridge|>Visit</);
-  assert.equal(rows[1][1], 'news-row news-highlight');
-  assert.match(rows[1][2], /<time datetime="2026-11">2026\.11<\/time>[\s\S]*Chongqing University Person of the Year/);
-  assert.ok(rows.every((row, i) => i === 1 || row[1] === 'news-row'));
-  assert.ok(rows.every((row) => /<\/time>\s*<span class="news-mark">[^<]+<\/span>\s*<p>/.test(row[2])));
-  assert.match(css, /\.news-row\.news-highlight\s*{[^}]*background:\s*var\(--gold-soft\)/s);
+  assert.match(news, /href="#ase">ASE 2026/);
+  assert.match(news, /href="#coeffi">CoEffi/);
+  assert.equal(rows.length, 7);
+  assert.equal((news.split('</ol>')[0].match(/<li\b/g) ?? []).length, 4);
+  assert.match(news, /aria-expanded="false" aria-controls="earlier"/);
+  assert.match(news, /<ol class="timeline" id="earlier" start="5" hidden>/);
+});
+
+test('expands and collapses the timeline and updates its accessible state', async () => {
+  const { initializeNews } = await import('../assets/js/main.js');
+  const button = new EventTarget();
+  const label = {};
+  button.querySelector = () => label;
+  button.setAttribute = (key, value) => { button[key] = value; };
+  const earlier = {};
+  initializeNews(button, earlier, 7);
+  assert.equal(earlier.hidden, true);
+  assert.equal(label.textContent, 'View all 7');
+  button.dispatchEvent(new Event('click'));
+  assert.equal(button['aria-expanded'], 'true');
+  assert.equal(earlier.hidden, false);
+  assert.equal(label.textContent, 'Show less');
+  button.dispatchEvent(new Event('click'));
+  assert.equal(button['aria-expanded'], 'false');
+  assert.equal(earlier.hidden, true);
 });
 
 test('resolves and toggles color themes deterministically', async () => {
@@ -319,7 +314,7 @@ test('applies a theme with an accurate accessible action label', async () => {
   assert.equal(root.dataset.theme, 'dark');
   assert.equal(label.textContent, 'Dark');
   assert.equal(button.attributes['aria-label'], 'Switch to light theme');
-  assert.equal(themeMeta.content, '#0f172a');
+  assert.equal(themeMeta.content, '#0f1b2b');
 
   applyTheme(root, button, 'light', themeMeta);
 
