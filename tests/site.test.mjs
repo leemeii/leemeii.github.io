@@ -64,7 +64,7 @@ test('presents current research outcomes accurately', async () => {
   }
 
   assert.match(html, /<strong class="publication-venue">ASE 2026<\/strong> · Co-first Author[\s\S]*?Accepted/);
-  assert.match(html, /<a href="#ase">ASE 2026<\/a>\. Kaixuan Li and I are co-first authors\./);
+  assert.match(html, /<a href="#ase">ASE 2026<\/a>\.<\/p>/);
   assert.match(html, /<p class="publication-note"><sup>\*<\/sup> Equal contribution<\/p>/);
   assert.match(html, /<strong class="publication-venue">Findings of EMNLP 2026<\/strong> · Fourth Author[\s\S]*?Accepted/);
   assert.match(html, /<time datetime="2026-10">Oct 2026<\/time>[\s\S]*?National Scholarship/);
