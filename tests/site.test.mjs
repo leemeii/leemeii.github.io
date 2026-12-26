@@ -24,7 +24,7 @@ test('publishes an English-first bilingual academic structure', async () => {
   assert.match(html, /Software Engineering/);
   assert.match(html, /rank(?:ed)? first in my major/i);
   assert.ok(about, 'the About Me section must remain visible');
-  assert.match(about, /Under the supervision of <b>Zifan Xie<\/b>/);
+  assert.match(about, /Under the supervision of <a href="https:\/\/xzf1234\.github\.io\/"[^>]*>Zifan Xie<\/a>/);
   assert.match(about, /I study software testing and program analysis/);
   assert.doesNotMatch(about, /systems,I|of\s{2,}Professor/);
   assert.doesNotMatch(html, /GPA 3\.86|2025–26 academic year|\b1\/119\b/);
