@@ -12,7 +12,7 @@ async function readProjectFile(path) {
 test('publishes an English-first bilingual academic structure', async () => {
   const html = await readProjectFile('index.html');
   const about = html.match(/<section id="about"[\s\S]*?<\/section>/)?.[0];
-  const sectionIds = ['about', 'news', 'publications', 'honors', 'activities'];
+  const sectionIds = ['about', 'news', 'publications', 'honors'];
   const requiredIds = ['main-content', ...sectionIds];
 
   assert.match(html, /<html[^>]+lang="en"/);
@@ -55,8 +55,6 @@ test('presents current research outcomes accurately', async () => {
   for (const publicFact of [
     'National Scholarship',
     'National College Student Information Security Contest',
-    '550,000',
-    '110,000',
     'Testing Static Analyzers via Semantic-Preserving Mutators',
     'CoEffi: Enhance Efficient Code Generation',
   ]) {
@@ -98,17 +96,10 @@ test('lists SIGMOD first with an empty image frame, followed by ASE and EMNLP', 
   assert.doesNotMatch(sigmodEntry, /<a\b|<img\b|Under Review|Title withheld/i);
 });
 
-test('presents the requested Beyond the lab activities in order', async () => {
+test('ends with honors and a back-to-top link', async () => {
   const html = await readProjectFile('index.html');
-  const activities = html.match(/<section id="activities"[\s\S]*?<\/section>/)?.[0];
-
-  assert.ok(activities, 'the activities section must remain visible');
-  assert.match(
-    activities,
-    /Writing on Xiaohongshu[\s\S]*?Badminton[\s\S]*?Chongda Cup[\s\S]*?Distance running[\s\S]*?marathon/i,
-  );
-  assert.doesNotMatch(activities, /Social practice|Hundred People, Hundred Classes/i);
-  assert.ok(activities.includes('href="https://www.xiaohongshu.com/user/profile/5acc96a911be1002cdc6703b"'));
+  assert.doesNotMatch(html, /#activities|id="activities"|Beyond the lab|xiaohongshu\.com/i);
+  assert.match(html, /<section id="honors"[\s\S]*?<\/section>\s*<footer>[\s\S]*?href="#about">Back to top/);
 });
 
 test('keeps private source data out of the public page', async () => {

@@ -188,8 +188,7 @@ svg {
 .expand,
 .availability,
 footer,
-footer a,
-.life h3 a {
+footer a {
   display: flex;
   align-items: center;
 }
@@ -389,8 +388,7 @@ h1 span {
   gap: 8px;
 }
 
-.contacts a:hover,
-.life a:hover {
+.contacts a:hover {
   color: var(--red);
 }
 
@@ -702,7 +700,7 @@ sup {
   overflow-wrap: anywhere;
 }
 
-/* Honors and activities */
+/* Honors */
 .awards {
   display: grid;
   grid-template-columns: 206px minmax(0, 1fr);
@@ -736,42 +734,6 @@ sup {
   display: block;
   font-size: 15px;
   color: var(--muted);
-}
-
-.life {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  gap: 6%;
-  margin-top: 30px;
-}
-
-.life h3 {
-  font: 650 18px/1.4 var(--body);
-  letter-spacing: -.015em;
-  margin: 0 0 8px;
-}
-
-.life h3 a {
-  gap: 9px;
-}
-
-.life p {
-  font-size: 16px;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-.life .stats {
-  margin-top: 12px;
-  font-size: 13.5px;
-}
-
-.stats b {
-  color: var(--tone);
-}
-
-.stats b + b {
-  margin-left: 10px;
 }
 
 footer {
@@ -830,10 +792,6 @@ footer a {
 @media (max-width: 1000px) {
   .navbar {
     gap: 23px;
-  }
-
-  .life {
-    gap: 4%;
   }
 }
 
@@ -902,15 +860,6 @@ footer a {
   .awards {
     grid-template-columns: 85px 1fr;
     gap: 24px;
-  }
-
-  .life {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-
-  .life article:first-child {
-    grid-column: 1/-1;
   }
 
   .headshot {
@@ -1058,16 +1007,6 @@ footer a {
 
   .year span {
     font-size: 19px;
-  }
-
-  .life {
-    display: block;
-  }
-
-  .life article {
-    position: relative;
-    padding: 0;
-    margin: 20px 0;
   }
 
   .headshot {

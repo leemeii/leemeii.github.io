@@ -1,6 +1,6 @@
 # Meilin Li · Academic Homepage
 
-An English-first academic homepage for **Meilin Li / 李美霖**, an undergraduate in Software Engineering at Chongqing University. The site presents a research profile, news timeline, publications, honors, and activities.
+An English-first academic homepage for **Meilin Li / 李美霖**, an undergraduate in Software Engineering at Chongqing University. The site presents a research profile, news timeline, publications, and honors.
 
 ## Live site
 
